@@ -1,5 +1,5 @@
 Minimal Setup
-========
+=============
 
 ### Install IntelliJ Plugin:
 
@@ -35,7 +35,7 @@ SqliteMagic.init(applicationContext);
 Any place with a reference to Application context is ok to use for initialization, but it must happen before a database is accessed. During initialization default db connection is opened, db schema is created and migration scripts are executed - no other hidden runtime performance costs.
 
 
-**AND THATS IT FOR MINIMAL SETUP REQUIREMENTS! - ONE CAN NOW START USING SQLITEMAGIC**
+**AND THAT'S IT FOR MINIMAL SETUP REQUIREMENTS! - ONE CAN NOW START USING SQLITEMAGIC**
 
 -------
 
@@ -62,7 +62,7 @@ android {
 ```
 
 Database version must be of type `int` and named `DB_VERSION`.
-_Its important to note here that when database number is increased a corresponding migration script must be provided. See [Database Migrations](TODO) for more details._
+_Its important to note here that when database number is increased a corresponding migration script must be provided. See [Migrations](https://github.com/SiimKinks/sqlitemagic/wiki/Migrations) for more details._
 
 Database name must of type `String` and named `DB_NAME`.
 _If database name is `null` then in-memory database is used._
@@ -91,7 +91,7 @@ android {
 
 #### During Initialization
 
-Database name can also be configured during initialization, but this method is more meant to be used for opening [multiple database connections](TODO).
+Database name can also be configured during initialization, but this method is more meant to be used for opening [multiple database connections](https://github.com/SiimKinks/sqlitemagic/wiki/Multiple-Database-Connections).
 
 ```java
 SqliteMagic.setup(applicationContext)
@@ -134,7 +134,7 @@ sqlitemagic {
 * `autoValueAnnotation` Set AutoValue library annotation fully qualified name. Change this configuration _only_ when using any AutoValue library fork that does not share the fully qualified name with the original one. _The default is com.google.auto.value.AutoValue._
 * `debugBytecodeProcessor` Setting this to true will make the bytecode processor log more information to console. _The default is false._
 
-For Multi Module Projects:
+For Multi-Module Projects:
 ===============
 
 If project is divided into multiple modules then there is some additional configuration to be done.
@@ -180,7 +180,7 @@ android {
 
 _This configuration places all the annotation processor generated code in the `business` module and configures database name and version._
 
-Next, we want to acces the database in the `data` module. In order to do that configure it as follows:
+Next, we want to access the database in the `data` module. In order to do that configure it as follows:
 
 ```groovy
 apply plugin: 'com.android.library'
