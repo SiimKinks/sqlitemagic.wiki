@@ -102,3 +102,4 @@ See next
 
 * [**Saving**](https://github.com/SiimKinks/sqlitemagic/wiki/Saving)
 * [**Updating**](https://github.com/SiimKinks/sqlitemagic/wiki/Updating)
+* [**Transactions**](https://github.com/SiimKinks/sqlitemagic/wiki/Transactions)
