@@ -37,6 +37,7 @@ public class Book {
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
       <pre lang="sql"><code class="language-sql">
+
 CREATE TABLE IF NOT EXISTS author (
   _id        INTEGER PRIMARY KEY AUTOINCREMENT,
   first_name TEXT,
@@ -52,7 +53,6 @@ CREATE TABLE IF NOT EXISTS book (
   title      TEXT,
   author     INTEGER
 );
-
 
       </code></pre>
     </td>
