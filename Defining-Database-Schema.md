@@ -1,6 +1,3 @@
-Defining Database Schema
-================
-
 SqliteMagic supports two types of objects to define database schema with - POJOs (or Plain Old Java Objects) and AutoValue immutable objects. Broadly there is no difference for SqliteMagic which one (or both) to use, except some minor differences which are described below.
 
 **Minimal requirement** to define a database table is to annotate an object with `@Table(persistAll=true)`. No other extra configuration needed - the annotation processor can find its way from there on.
