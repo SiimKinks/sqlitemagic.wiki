@@ -1,6 +1,3 @@
-User Defined Objects as Columns
-====================
-
 SqliteMagic supports user defined objects as column (or "complex column") without any hustle, complications or special configuration. Just define complex column as normal column and thats it.
 
 _Prerequisite for defining complex column is that both parent and child object are included in the database schema with both having `@Table` annotation._
