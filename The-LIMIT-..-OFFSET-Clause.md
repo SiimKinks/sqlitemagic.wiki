@@ -10,14 +10,14 @@ The `LIMIT` clause is used to limit the data amount returned by the `SELECT` sta
       <pre lang="SQL"><code class="language-sql">
 
 
-   SELECT *
-     FROM AUTHOR
-    LIMIT 2
-   OFFSET 1;
+SELECT *
+  FROM AUTHOR
+ LIMIT 2
+OFFSET 1;
  </code></pre>
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.sample.app.AuthorTable.AUTHOR;
+      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 
 List&lt;Author&gt; authors = Select
         .from(AUTHOR)
@@ -28,3 +28,18 @@ List&lt;Author&gt; authors = Select
     </td>
   </tr>
 </table>
+
+See Next
+----------
+
+* [The`SELECT` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-SELECT-Clause)
+* [The `FROM` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-FROM-Clause)
+* [The `JOIN` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-JOIN-Clause)
+* [The `WHERE` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-WHERE-Clause)
+* [The `GROUP BY` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-GROUP-BY-Clause)
+* [The `HAVING` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-HAVING-Clause)
+* [The `ORDER BY` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-ORDER-BY-Clause)
+* [Aliased Tables](https://github.com/SiimKinks/sqlitemagic/wiki/Aliased-Tables)
+* [Nested Selects](https://github.com/SiimKinks/sqlitemagic/wiki/Nested-Selects)
+* [Column Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Column-Expressions)
+* [Conditional Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Conditional-Expressions)
