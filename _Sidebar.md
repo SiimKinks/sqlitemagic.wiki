@@ -34,5 +34,5 @@
     * [Column Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Column-Expressions)
     * [Conditional Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Conditional-Expressions)
 * [RxJava Support](https://github.com/SiimKinks/sqlitemagic/wiki/RxJava-Support)
-* [Multiple Database Connections](https://github.com/SiimKinks/sqlitemagic/Multiple-Database-Connections)
-* [Migrations](https://github.com/SiimKinks/sqlitemagic/Migrations)
+* [Multiple Database Connections](https://github.com/SiimKinks/sqlitemagic/wiki/Multiple-Database-Connections)
+* [Migrations](https://github.com/SiimKinks/sqlitemagic/wiki/Migrations)
