@@ -1,5 +1,4 @@
 * [Introduction](https://github.com/SiimKinks/sqlitemagic/wiki)
-* [RxJava Support](https://github.com/SiimKinks/sqlitemagic/wiki/RxJava-Support)
 * [Setup](https://github.com/SiimKinks/sqlitemagic/wiki/Setup)
     * [Defining Database Schema](https://github.com/SiimKinks/sqlitemagic/wiki/Defining-Database-Schema)
     * [Object Transformers](https://github.com/SiimKinks/sqlitemagic/wiki/Object-Transformers)
@@ -34,5 +33,6 @@
     * [Nested Selects](https://github.com/SiimKinks/sqlitemagic/wiki/Nested-Selects)
     * [Column Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Column-Expressions)
     * [Conditional Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Conditional-Expressions)
+* [RxJava Support](https://github.com/SiimKinks/sqlitemagic/wiki/RxJava-Support)
 * [Multiple Database Connections](https://github.com/SiimKinks/sqlitemagic/Multiple-Database-Connections)
 * [Migrations](https://github.com/SiimKinks/sqlitemagic/Migrations)
