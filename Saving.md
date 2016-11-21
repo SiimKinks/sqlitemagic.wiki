@@ -25,12 +25,16 @@ Example:
   </tr>
   <tr style="background: none">
     <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(73, "Foo", "Bar");
-Book book = new Book(77, "Bar", author);
+      <pre lang="java"><code class="language-java">Author author = new Author(
+        73, "Foo", "Bar");
+Book book = new Book(
+        77, "Bar", author);
 
-// insert -- NOTE: author object also gets
-// inserted and the whole operation
-// is wrapped in transaction
+// insert -- NOTE: author
+// object also gets
+// inserted and the whole
+// operation is wrapped
+// in transaction
 long id = book
     .insert()
     .execute();
@@ -40,7 +44,8 @@ id = author
     .persist()
     .execute();
     
-// update or insert, but ignore null values
+// update or insert, but
+// ignore null values
 id = author
     .persist()
     .ignoreNullValues()
@@ -55,12 +60,16 @@ boolean success = Author
 </code></pre>
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(73, "Foo", "Bar");
-Book book = new Book(77, "Bar", author);
+      <pre lang="java"><code class="language-java">Author author = new Author(
+        73, "Foo", "Bar");
+Book book = new Book(
+        77, "Bar", author);
 
-// insert -- NOTE: author object also gets
-// inserted and the whole operation is
-// wrapped in transaction when result
+// insert -- NOTE: author
+// object also gets
+// inserted and the whole
+// operation is wrapped
+// in transaction when result
 // object gets subscribed
 Single&lt;Long&gt; insert = book
     .insert()
@@ -71,7 +80,8 @@ Single&lt;Long&gt; persist = author
     .persist()
     .observe();
     
-// update or insert, but ignore null values
+// update or insert, but
+// ignore null values
 persist = author
     .persist()
     .ignoreNullValues()
