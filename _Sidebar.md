@@ -5,3 +5,7 @@
     * [User Defined Objects as Columns](https://github.com/SiimKinks/sqlitemagic/wiki/User-Defined-Objects-as-Columns)
     * [Immutable Objects](https://github.com/SiimKinks/sqlitemagic/wiki/Immutable-Objects)
     * [Views](https://github.com/SiimKinks/sqlitemagic/wiki/Views)
+* [Database Operations](https://github.com/SiimKinks/sqlitemagic/wiki/Database-Operations)
+    * [Saving](https://github.com/SiimKinks/sqlitemagic/wiki/Saving)
+    * [Updating](https://github.com/SiimKinks/sqlitemagic/wiki/Updating)
+    * [Deleting](https://github.com/SiimKinks/sqlitemagic/wiki/Deleting)
