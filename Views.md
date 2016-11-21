@@ -1,5 +1,5 @@
 SqliteMagic supports creating SQLite views.
-A view is a SQLite statement stored in the database with an associated name. One can look at a view as a virtual read-only table.
+A view is a SQL statement stored in the database with an associated name. One can look at a view as a virtual read-only table.
 
 Generally, there are two ways to create a view in SqliteMagic - using interfaces or AutoValue objects (for SqliteMagic there is no difference between the two).
 
@@ -33,12 +33,14 @@ Example:
 
 CREATE VIEW IF NOT EXISTS book_view AS
    SELECT book.title,
-          length(book.title) AS 'book_title_len',
+          length(book.title)
+              AS 'book_title_len',
           author.first_name || " " ||
               author.last_name
                   AS 'author_full_name'
      FROM book
-LEFT JOIN author ON book.author=author._id
+LEFT JOIN author
+          ON book.author=author._id
 
 
 
@@ -63,16 +65,16 @@ import static com.siimkinks.sqlitemagic.Select.val;
 public interface BookView {
   @ViewQuery
   CompiledSelect QUERY = Select
-      .columns(
-          BOOK.TITLE,
-          length(BOOK.TITLE).as("book_title_len")
-          concat(AUTHOR.FIRST_NAME,
-                 val(" "),
-                 AUTHOR.LAST_NAME)
-                .as("author_full_name"))
-      .from(BOOK)
-      .queryDeep()
-      .compile();
+    .columns(
+        BOOK.TITLE,
+        length(BOOK.TITLE).as("book_title_len")
+        concat(AUTHOR.FIRST_NAME,
+               val(" "),
+               AUTHOR.LAST_NAME)
+              .as("author_full_name"))
+    .from(BOOK)
+    .queryDeep()
+    .compile();
 
   @ViewColumn("author_full_name")
   String authorName();
@@ -118,13 +120,13 @@ Query views the same way as [normal tables](https://github.com/SiimKinks/sqlitem
       <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookViewTable.BOOK_VIEW;
 
 List&lt;BookView&gt; views = Select
-        .from(BOOK_VIEW)
-        .where(BOOK_VIEW.BOOK_TITLE.like("%Foo%")
-                .and(BOOK_VIEW.BOOK_TITLE_LEN.greaterThan(5)))
-        .orderBy(BOOK_VIEW.AUTHOR_FULL_NAME.asc())
-        .limit(2)
-        .offset(1)
-        .execute();
+  .from(BOOK_VIEW)
+  .where(BOOK_VIEW.BOOK_TITLE.like("%Foo%")
+    .and(BOOK_VIEW.BOOK_TITLE_LEN.greaterThan(5)))
+  .orderBy(BOOK_VIEW.AUTHOR_FULL_NAME.asc())
+  .limit(2)
+  .offset(1)
+  .execute();
 
 </code></pre>
     </td>
