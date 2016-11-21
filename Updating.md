@@ -51,7 +51,7 @@ Single&lt;Boolean&gt; bulkUpdate = Author
 
 **Update Statement Builder**
 
-Other option to update database is to use the `UPDATE` statement builder. The `UPDATE` statement is used to modify one or several pre-existing records in a database table. `UPDATE` statements are only possible on single tables. 
+Other option to update database is to use the `UPDATE` statement builder. The `UPDATE` statement is used to modify one or several pre-existing records in a database table. `UPDATE` statements are only possible on single table. 
 
 `UPDATE` statement builder starts with any static method on `com.siimkinks.sqlitemagic.Update` object and must end with an "executive" method - either `execute()` for synchronous execution or `observe()` for starting point into the reactive world.
 
@@ -134,3 +134,9 @@ int updatedRowCount = Update
     </td>
   </tr>
 </table>
+
+See next
+----------
+
+* [**Saving**](https://github.com/SiimKinks/sqlitemagic/wiki/Saving)
+* [**Deleting**](https://github.com/SiimKinks/sqlitemagic/wiki/Deleting)
