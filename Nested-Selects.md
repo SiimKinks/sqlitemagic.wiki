@@ -97,6 +97,7 @@ See Next
 * [The `HAVING` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-HAVING-Clause)
 * [The `ORDER BY` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-ORDER-BY-Clause)
 * [The `LIMIT .. OFFSET` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-LIMIT-..-OFFSET-Clause)
+* [Generated Tables](https://github.com/SiimKinks/sqlitemagic/wiki/Generated-Tables)
 * [Aliased Tables](https://github.com/SiimKinks/sqlitemagic/wiki/Aliased-Tables)
 * [Column Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Column-Expressions)
 * [Conditional Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Conditional-Expressions)
