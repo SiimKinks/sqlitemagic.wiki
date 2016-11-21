@@ -1,6 +1,6 @@
-SqliteMagic supports user defined objects as column (or "complex column") without any hustle, complications or special configuration. Just define complex column as normal column and thats it.
+SqliteMagic supports user defined objects as columns (or "complex columns") without any hustle, complications or special configuration. Just define a complex column as a normal column and that's it.
 
-_Prerequisite for defining complex column is that both parent and child object are included in the database schema with both having `@Table` annotation._
+_Prerequisite for defining complex columns is that the parent and child objects are both included in the database schema with both having `@Table` annotations._
 
 Example:
 
@@ -56,12 +56,11 @@ CREATE TABLE IF NOT EXISTS book (
   </tr>
 </table>
 
-Internally referenced table id is saved in parent table (as seen in example: `author INTEGER`). Note that there is no foreign key constraint - there is no real need for it and in that way we can keep things simple (e.g. in migrations).
+Internally, the referenced table id is saved in a parent table (as seen in example: `author INTEGER`). Note that there is no foreign key constraint - there is no real need for it and in that way, we can keep things simple (e.g. in migrations).
 
 #### Complex Objects Handling During Persisting
 
-By default when parent object is persisted (in example above its Book object), its complex column are also persisted. In that case the whole operation is wrapped in transaction internally (source code can be viewed in the generated code).
-
+By default, when a parent object is persisted (in the example above it's the Book object), its complex columns are also persisted. In that case, the whole operation is internally wrapped inside a transaction (source code can be viewed in the generated code).
 
 <table style="width:100%; border-collapse: collapse;" >
   <tr>
@@ -124,7 +123,7 @@ long id = book
   </tr>
 </table>
 
-If above mentioned functionality is not requested annotate column with `@Column(handleRecursively = false)` annotation. In that case only referenced table id is persisted.
+If the above mentioned functionality is not requested, annotate column with `@Column(handleRecursively = false)`. In that case, only the referenced table id is persisted.
 
 ```java
 @Table(persistAll = true)
@@ -149,7 +148,7 @@ long id = book
 
 #### ON DELETE CASCADE
 
-If `ON DELETE CASCADE` constraint is needed annotate complex column with annotation `@Column(onDeleteCascade = true)`.
+If the `ON DELETE CASCADE` constraint is needed, annotate complex column with `@Column(onDeleteCascade = true)`.
 _The default value is false._
 
 <table style="width:100%; border-collapse: collapse;" >
