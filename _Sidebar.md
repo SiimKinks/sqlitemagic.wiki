@@ -4,3 +4,4 @@
     * [Object Transformers](https://github.com/SiimKinks/sqlitemagic/wiki/Object-Transformers)
     * [User Defined Objects as Columns](https://github.com/SiimKinks/sqlitemagic/wiki/User-Defined-Objects-as-Columns)
     * [Immutable Objects](https://github.com/SiimKinks/sqlitemagic/wiki/Immutable-Objects)
+    * [Views](https://github.com/SiimKinks/sqlitemagic/wiki/Views)
