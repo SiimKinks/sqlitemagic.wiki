@@ -1,5 +1,5 @@
 SqliteMagic ships with its own DSL (or	Domain Specific Language) that emulates SQL in Java (inspired by [JOOQ](http://www.jooq.org/)). The goal of the query API is to be as intuitive, as if using SQL directly.
-`SELECT` statement builder has a guiding builder API meaning that it is impossible to call methods in the wrong order.
+`SELECT` statement builder has a guiding builder API, meaning that it is impossible to call methods in the wrong order.
 
 A more or less complete example of the "standard" SQL syntax is provided by a query like this:
 
@@ -18,14 +18,17 @@ A more or less complete example of the "standard" SQL syntax is provided by a qu
 
    SELECT *
      FROM BOOK
-LEFT JOIN AUTHOR ON AUTHOR.ID = BOOK.AUTHOR
+LEFT JOIN AUTHOR
+          ON AUTHOR.ID = BOOK.AUTHOR
     WHERE BOOK.TITLE LIKE '%Foo%' 
           AND BOOK.PAGES > 200
- GROUP BY AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME
+ GROUP BY AUTHOR.FIRST_NAME,
+          AUTHOR.LAST_NAME
    HAVING COUNT(*) > 42
  ORDER BY AUTHOR.LAST_NAME ASC
     LIMIT 2
    OFFSET 1;
+
  </code></pre>
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
@@ -35,16 +38,19 @@ import static com.siimkinks.sqlitemagic.Select.OrderingTerm.by;
 import static com.siimkinks.sqlitemagic.Select.count;
 
 List&lt;Book&gt; books = Select
-    .from(BOOK)
-    .leftJoin(AUTHOR.on(AUTHOR.ID.is(BOOK.AUTHOR)))
-    .where(BOOK.TITLE.like("%Foo%")
-            .and(BOOK.PAGES.greaterThan(200)))
-    .groupBy(AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME)
-    .having(count().greaterThan(4L))
-    .orderBy(AUTHOR.LAST_NAME.asc())
-    .limit(2)
-    .offset(1)
-    .execute();
+  .from(BOOK)
+  .leftJoin(AUTHOR.on(AUTHOR.ID.is(BOOK.AUTHOR)))
+  .where(BOOK.TITLE.like("%Foo%")
+          .and(BOOK.PAGES.greaterThan(200)))
+  .groupBy(AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME)
+  .having(count().greaterThan(4L))
+  .orderBy(AUTHOR.LAST_NAME.asc())
+  .limit(2)
+  .offset(1)
+  .execute();
+
+
+
 
 </code></pre>
     </td>
