@@ -39,17 +39,17 @@ import static com.siimkinks.sqlitemagic.Select.count;
 
 List&lt;Book&gt; books = Select
   .from(BOOK)
-  .leftJoin(AUTHOR.on(AUTHOR.ID.is(BOOK.AUTHOR)))
+  .leftJoin(AUTHOR
+          .on(AUTHOR.ID.is(BOOK.AUTHOR)))
   .where(BOOK.TITLE.like("%Foo%")
           .and(BOOK.PAGES.greaterThan(200)))
-  .groupBy(AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME)
+  .groupBy(AUTHOR.FIRST_NAME,
+           AUTHOR.LAST_NAME)
   .having(count().greaterThan(4L))
   .orderBy(AUTHOR.LAST_NAME.asc())
   .limit(2)
   .offset(1)
   .execute();
-
-
 
 
 </code></pre>
