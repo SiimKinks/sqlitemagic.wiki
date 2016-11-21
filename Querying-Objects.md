@@ -62,12 +62,12 @@ List&lt;Book&gt; books = Select
 See Next
 --------
 
-* [Query Compiling](https://github.com/SiimKinks/sqlitemagic/wiki/Query-Compiling)
-* [Automatic SQL Perfecting](https://github.com/SiimKinks/sqlitemagic/wiki/Automatic-SQL-Perfecting)
+* [Querying Specific Columns](https://github.com/SiimKinks/sqlitemagic/wiki/Querying-Specific-Columns)
 * [Take First](https://github.com/SiimKinks/sqlitemagic/wiki/Take-First)
 * [Count](https://github.com/SiimKinks/sqlitemagic/wiki/Count)
 * [To Cursor](https://github.com/SiimKinks/sqlitemagic/wiki/To-Cursor)
+* [Query Compiling](https://github.com/SiimKinks/sqlitemagic/wiki/Query-Compiling)
+* [Automatic SQL Perfecting](https://github.com/SiimKinks/sqlitemagic/wiki/Automatic-SQL-Perfecting)
 * [Deep vs Shallow](https://github.com/SiimKinks/sqlitemagic/wiki/Deep-vs-Shallow)
-* [Querying Specific Columns](https://github.com/SiimKinks/sqlitemagic/wiki/Querying-Specific-Columns)
 * [Raw Query](https://github.com/SiimKinks/sqlitemagic/wiki/Raw-Query)
 * [SQL Building](https://github.com/SiimKinks/sqlitemagic/wiki/SQL-Building)
