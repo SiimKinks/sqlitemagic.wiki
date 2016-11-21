@@ -1,4 +1,4 @@
-SqliteMagic supports two types of objects to define database schema with - POJOs (or Plain Old Java Objects) and AutoValue immutable objects. Generally, there is no difference for SqliteMagic which one (or both) to use, except some minor differences which are described below.
+SqliteMagic supports two types of objects to define database schema with - POJOs (or Plain Old Java Objects) and [AutoValue](https://github.com/google/auto/tree/master/value) immutable objects. Generally, there is no difference for SqliteMagic which one (or both) to use, except some minor differences which are described below.
 
 **Minimal requirement** to define a database table is to annotate an object with `@Table(persistAll=true)`. No other extra configuration needed - the annotation processor can find its way from there on.
 _Also, when using AutoValue there has to be one `long` or `Long` type returning method with `@Id` annotation which represents the primary key._
@@ -103,7 +103,7 @@ There are following annotations for defining database table schema:
 
 SqliteMagic supports `@NonNull`/`@Nullable` annotations on columns which adds/removes null checks when parsing data.
 
-These annotations are also used to determine how _shallow_ object can be when querying complex data structures. See more at [Queries](https://github.com/SiimKinks/sqlitemagic/wiki/Queries).
+These annotations are also used to determine how _shallow_ object can be when querying complex data structures. See more at [Deep vs Shallow](https://github.com/SiimKinks/sqlitemagic/wiki/Deep-vs-Shallow).
 
 ### Supported Java Types
 
