@@ -1,4 +1,4 @@
-SqliteMagic has built-in support for AutoValue immutable objects.
+SqliteMagic has built-in support for [AutoValue](https://github.com/google/auto/tree/master/value) immutable objects.
 AutoValue objects are treated the same way as POJOs with the key difference where annotations must be added to methods instead of fields.
 
 <table style="width:100%; border-collapse: collapse;" >
