@@ -140,3 +140,4 @@ See next
 
 * [**Saving**](https://github.com/SiimKinks/sqlitemagic/wiki/Saving)
 * [**Deleting**](https://github.com/SiimKinks/sqlitemagic/wiki/Deleting)
+* [**Transactions**](https://github.com/SiimKinks/sqlitemagic/wiki/Transactions)
