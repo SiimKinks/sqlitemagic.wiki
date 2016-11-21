@@ -7,16 +7,16 @@ Key Features
 --------------
 
 * Fluent and intuitive API that follows clean code guidelines
-* Has its own DSL (or Domain Specific Language) that emulates SQL in Java (inspired by [JOOQ](http://www.jooq.org/)).
-* Minimal setup needed
-* Covers all database operation needs (for unsupported operations library also has raw query support)
-* Full complex column support - save complex data structures in one operation and query whole data structure in one query (SqliteMagic is able to parse all related objects from single result which enables huge performance gains)
+* Has its own [DSL](https://github.com/SiimKinks/sqlitemagic/wiki/SQL-Building) (or Domain Specific Language) that emulates SQL in Java (inspired by [JOOQ](http://www.jooq.org/)).
+* Minimal [setup](https://github.com/SiimKinks/sqlitemagic/wiki/Setup) needed
+* Covers all [database operation](https://github.com/SiimKinks/sqlitemagic/wiki/Database-Operations) needs (for unsupported operations library also has [raw query](https://github.com/SiimKinks/sqlitemagic/wiki/Raw-Query) support)
+* Full complex column support - [save complex data structures](https://github.com/SiimKinks/sqlitemagic/wiki/User-Defined-Objects-as-Columns) in one operation and query whole data structure in [one query](https://github.com/SiimKinks/sqlitemagic/wiki/Automatic-SQL-Perfecting) (SqliteMagic is able to parse all related objects from single result which enables huge performance gains)
 * Support for [SQLite views](https://github.com/SiimKinks/sqlitemagic/wiki/Views)
 * Persist any third party object with fully customizable [object transformers](https://github.com/SiimKinks/sqlitemagic/wiki/Object-Transformers)
 * Support for [migrations](https://github.com/SiimKinks/sqlitemagic/wiki/Migrations)
 * Unlike other similar libraries, it uses no reflection
-* Built in [RxJava](https://github.com/ReactiveX/RxJava) support with reactive stream semantics on queries and operations
-* Built in [AutoValue](https://github.com/google/auto/tree/master/value) immutable objects support
+* Built in [RxJava support](https://github.com/SiimKinks/sqlitemagic/wiki/RxJava-Support) with reactive stream semantics on queries and operations
+* Built in [AutoValue](https://github.com/SiimKinks/sqlitemagic/wiki/Immutable-Objects) immutable objects support
 * Implements multiple Android specific performance improvements that makes it probably the fastest library for Android SQLite database operations.
 
 Getting Started
