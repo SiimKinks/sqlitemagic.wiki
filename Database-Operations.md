@@ -86,7 +86,21 @@ public class Author {
   </tr>
 </table>
 
+SqliteMagic adds the following extension methods on classes with `@Table` annotation:
+
+* `insert()`
+* `insert(Iterable<T>)`
+* `persist()`
+* `persist(Iterable<T>)`
+* `update()`
+* `update(Iterable<T>)`
+* `delete()`
+* `delete(Collection<T>)`
+* `deleteTable()`
+
 **Important!** Generated methods are starting points to building database operations. Each builder contains several operation options and must end with an "executive" method - either `execute()` for synchronous execution or `observe()` for starting point into reactive world.
+
+Also for convenience, if _POJO class_ has no `@Id` annotated field, it is generated with a getter method (see the example above). Generated field is of type `long`, has package private visibility and is annotated with the `@Id` annotation. The getter mehtod is named `id()`, has public visibility and returns `long`.
 
 See next
 ----------
