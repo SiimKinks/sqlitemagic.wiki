@@ -101,3 +101,4 @@ See next
 
 * [**Updating**](https://github.com/SiimKinks/sqlitemagic/wiki/Updating)
 * [**Deleting**](https://github.com/SiimKinks/sqlitemagic/wiki/Deleting)
+* [**Transactions**](https://github.com/SiimKinks/sqlitemagic/wiki/Transactions)
