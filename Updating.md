@@ -62,7 +62,7 @@ Example:
 <table style="width:100%; border-collapse: collapse;" >
   <tr>
     <th>SQL</th>
-    <th>Java</th>
+    <th>SqliteMagic</th>
   </tr>
   <tr style="background: none">
     <td style="padding:0; margin:0; border:none; width:50%;">
@@ -96,7 +96,7 @@ SQLite also allows using scalar subselect in `UPDATE` statements:
 <table style="width:100%; border-collapse: collapse;" >
   <tr>
     <th>SQL</th>
-    <th>Java</th>
+    <th>SqliteMagic</th>
   </tr>
   <tr style="background: none">
     <td style="padding:0; margin:0; border:none; width:50%;">
