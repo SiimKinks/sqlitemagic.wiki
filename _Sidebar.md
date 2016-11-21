@@ -1,0 +1,6 @@
+* [Introduction](https://github.com/SiimKinks/sqlitemagic/wiki)
+* [Setup](https://github.com/SiimKinks/sqlitemagic/wiki/Setup)
+    * [Defining Database Schema](https://github.com/SiimKinks/sqlitemagic/wiki/Defining-Database-Schema)
+    * [Object Transformers](https://github.com/SiimKinks/sqlitemagic/wiki/Object-Transformers)
+    * [User Defined Objects as Columns](https://github.com/SiimKinks/sqlitemagic/wiki/User-Defined-Objects-as-Columns)
+    * [Immutable Objects](https://github.com/SiimKinks/sqlitemagic/wiki/Immutable-Objects)
