@@ -1,5 +1,5 @@
 Introduction
-=======
+============
 
 SqliteMagic is a SQLite database layer for Android that greatly reduces the amount of code needed to do database operations. It uses compile time annotation processing to generate the most efficient code tailored just for your app and unlike other similar libraries it uses  **no reflection** whatsoever. Generated code looks like handwritten which makes debugging very convenient.
 
@@ -13,7 +13,7 @@ Key Features
 * Full complex column support - save complex data structures in one operation and query whole data structure in one query (SqliteMagic is able to parse all related objects from single result which enables huge performance gains)
 * Support for [SQLite views](https://github.com/SiimKinks/sqlitemagic/wiki/Views)
 * Persist any third party object with fully customizable [object transformers](https://github.com/SiimKinks/sqlitemagic/wiki/Object-Transformers)
-* Support for [migrations](TODO)
+* Support for [migrations](https://github.com/SiimKinks/sqlitemagic/wiki/Migrations)
 * Unlike other similar libraries, it uses no reflection
 * Built in [RxJava](https://github.com/ReactiveX/RxJava) support with reactive stream semantics on queries and operations
 * Built in [AutoValue](https://github.com/google/auto/tree/master/value) immutable objects support
