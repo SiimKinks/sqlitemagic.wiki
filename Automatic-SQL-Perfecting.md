@@ -51,17 +51,17 @@ public final class Book {
    SELECT *
      FROM BOOK
 LEFT JOIN AUTHOR
-            AS FGyqNc
-            ON BOOK.AUTHOR=FGyqNc._ID
+          AS FGyqNc
+          ON BOOK.AUTHOR=FGyqNc._ID
 LEFT JOIN COUNTRY
-            AS otabMl
-            ON FGyqNc.BIRTH_COUNTRY=otabMl._ID
+          AS otabMl
+          ON FGyqNc.BIRTH_COUNTRY=otabMl._ID
 LEFT JOIN AUTHOR
-            AS peIzzK
-            ON BOOK.CO_AUTHOR=peIzzK._ID
+          AS peIzzK
+          ON BOOK.CO_AUTHOR=peIzzK._ID
 LEFT JOIN COUNTRY
-            AS LpXICB
-            ON peIzzK.BIRTH_COUNTRY=LpXICB._ID;
+          AS LpXICB
+          ON peIzzK.BIRTH_COUNTRY=LpXICB._ID;
       </code></pre>
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
@@ -153,8 +153,8 @@ LEFT JOIN AUTHOR
           AS 'a'
           ON BOOK.AUTHOR=a._id
 LEFT JOIN COUNTRY
-         AS 'c'
-         ON a.BIRTH_COUNTRY=c._id;
+          AS 'c'
+          ON a.BIRTH_COUNTRY=c._id;
       </code></pre>
     </td>
     <td style="padding:0; margin:0; border:none; width:50%;">
