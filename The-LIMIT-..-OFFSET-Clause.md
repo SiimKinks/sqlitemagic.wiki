@@ -39,6 +39,7 @@ See Next
 * [The `GROUP BY` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-GROUP-BY-Clause)
 * [The `HAVING` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-HAVING-Clause)
 * [The `ORDER BY` Clause](https://github.com/SiimKinks/sqlitemagic/wiki/The-ORDER-BY-Clause)
+* [Generated Tables](https://github.com/SiimKinks/sqlitemagic/wiki/Generated-Tables)
 * [Aliased Tables](https://github.com/SiimKinks/sqlitemagic/wiki/Aliased-Tables)
 * [Nested Selects](https://github.com/SiimKinks/sqlitemagic/wiki/Nested-Selects)
 * [Column Expressions](https://github.com/SiimKinks/sqlitemagic/wiki/Column-Expressions)
