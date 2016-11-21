@@ -1,6 +1,3 @@
-Object Transformers
-=========
-
 For persisting third party objects and objects that do not need their own table, SqliteMagic defines object transformers.
 Object transformer transforms unsupported Java data type into some primitively supported data type.
 
