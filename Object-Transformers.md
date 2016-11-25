@@ -30,4 +30,4 @@ Type converter can be either a separate class or inside some other class, have a
 
 ### Predefined Object Transformers
 
-In order to keep the runtime library as light as possible, out of the box comes transformer only for `java.util.Date` (source code in the example above). Also, since SQLite does not support `boolean` types, there is a transformer for `boolean` and `Boolean` objects.
+In order to keep the runtime library as lightweight as possible, the only transformers included out of the box are for `java.util.Date` (source code in the example above) and `boolean`/`Boolean` (since SQLite does not support boolean types).
