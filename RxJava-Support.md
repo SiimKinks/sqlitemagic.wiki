@@ -72,11 +72,11 @@ When using the `count()` method on query builder, the returned observable is of 
 
 * `isZero()` Runs each emitted query and propagates `true` to downstream if query result is equal to zero and `false` otherwise.
 
-* `isNotZero()` Runs each emitted query and propagates `true` to downstream if query result is not equal to zero `false` otherwise.
+* `isNotZero()` Runs each emitted query and propagates `true` to downstream if query result is not equal to zero and `false` otherwise.
 
 ### Table Change Notifications
 
-In addtition to the intial notification after subscribing to the query, updates to the tables defined in the query, will trigger additional notifications for as long as you remain subscribed to the observable. This means that when you insert, update, or delete data, any subscribed queries will update with the new data instantly.
+In addition to the initial notification after subscribing to the query, updates to the tables defined in the query will trigger additional notifications for as long as you remain subscribed to the observable. This means that when you insert, update, or delete data, any subscribed queries will update with the new data instantly.
 
 ```java
 final AtomicInteger notifications = new AtomicInteger();
