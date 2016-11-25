@@ -1,5 +1,5 @@
 In SqliteMagic migrations are supported using migration scripts.
-For each database version there has to be a file named &lt;db version&gt;.sql in the `assets` folder containing all the SQL for migrating schema to defined version. When database connection is opened with a new version, all needed migration scripts are ran inside a transaction.
+For each database version there has to be a file named &lt;db version&gt;.sql in the `assets` folder containing all the SQL for migrating schema to defined version. When database connection is opened with a new version, all needed migration scripts are run inside a transaction.
 
 Example:
 
