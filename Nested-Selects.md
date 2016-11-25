@@ -1,4 +1,4 @@
-A `SELECT` statement can appear almost anywhere a column can. Apart many convenience methods accepting `Select` objects directly, a `SELECT` statement can always be transformed into a column object using the `asColumn(String)` method.
+A `SELECT` statement can appear almost anywhere a column can. Apart from many convenience methods accepting `Select` objects directly, a `SELECT` statement can always be transformed into a column object using the `asColumn(String)` method.
 
 Example: Scalar Subquery
 
