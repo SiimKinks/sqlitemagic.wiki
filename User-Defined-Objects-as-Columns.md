@@ -123,7 +123,7 @@ long id = book
   </tr>
 </table>
 
-If the above mentioned functionality is not requested, annotate column with `@Column(handleRecursively = false)`. In that case, only the referenced table id is persisted.
+If the functionality mentioned above is not needed, annotate column with `@Column(handleRecursively = false)`. In that case, only the referenced table id is persisted.
 
 ```java
 @Table(persistAll = true)
