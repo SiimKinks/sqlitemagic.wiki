@@ -112,7 +112,7 @@ Logging can be enabled statically:
 SqliteMagic.setLoggingEnabled(true);
 ```
 
-By default SqliteMagic uses the default logger. If special logging is need implement `Logger` interface and tell SqliteMagic about it:
+By default SqliteMagic uses the default logger. If special logging is needed implement `Logger` interface and tell SqliteMagic about it:
 
 ```java
 SqliteMagic.setLogger(myDefaultLogger);
