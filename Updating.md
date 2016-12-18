@@ -37,12 +37,12 @@ success = Author
       <pre lang="java"><code class="language-java">Author author = new Author(
         73, "Foo", "Bar");
 
-Single&lt;Boolean&gt; update = author
+Completable update = author
     .update()
     .observe();
     
 // Bulk operation
-Single&lt;Boolean&gt; bulkUpdate = Author
+Completable bulkUpdate = Author
     .update(someAuthors)
     .observe();</code></pre>
     </td>
