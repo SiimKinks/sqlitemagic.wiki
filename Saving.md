@@ -88,7 +88,7 @@ persist = author
     .observe();
     
 // Bulk operations
-Single&lt;Boolean&gt; bulkPersist = Author
+Completable bulkPersist = Author
     .persist(someAuthors)
     .ignoreNullValues()
     .observe();</code></pre>
