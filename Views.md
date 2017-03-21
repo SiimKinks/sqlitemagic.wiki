@@ -14,13 +14,14 @@ To define a view just follow these steps:
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
       
       
       
@@ -52,10 +53,13 @@ LEFT JOIN author
 
 
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.concat;
 import static com.siimkinks.sqlitemagic.Select.length;
@@ -85,9 +89,10 @@ public interface BookView {
   @ViewColumn("book_title_len")
   long bookTitleLength();
 }
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 _Joins, complex column, SQL functions, aliases, etc are all supported in views._
@@ -97,13 +102,14 @@ _Joins, complex column, SQL functions, aliases, etc are all supported in views._
 Query views the same way as [normal tables](https://github.com/SiimKinks/sqlitemagic/wiki/Querying-Objects):
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
    SELECT *
@@ -114,12 +120,15 @@ Query views the same way as [normal tables](https://github.com/SiimKinks/sqlitem
     LIMIT 2
    OFFSET 1;
 
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookViewTable.BOOK_VIEW;
+```
 
-List&lt;BookView&gt; views = Select
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookViewTable.BOOK_VIEW;
+
+List<BookView> views = Select
   .from(BOOK_VIEW)
   .where(BOOK_VIEW.BOOK_TITLE.like("%Foo%")
     .and(BOOK_VIEW.BOOK_TITLE_LEN.greaterThan(5)))
@@ -128,7 +137,8 @@ List&lt;BookView&gt; views = Select
   .offset(1)
   .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
