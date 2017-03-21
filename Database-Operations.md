@@ -8,13 +8,15 @@ Thanks to using bytecode manipulation one can use Proguard and shrinker worry fr
 Thanks to above mentioned technique there is _no need to extend any base classes or implement interfaces_ on database objects which makes using SqliteMagic very flexible and easy.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>POJO</th>
-    <th>Decompiled bytecode</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+<tr>
+<th>POJO</th>
+<th>Decompiled bytecode</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 public class Author {
   String firstName;
   
@@ -46,10 +48,13 @@ public class Author {
 
 
 
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 public class Author {
   @Id
   @Column("_id")
@@ -81,9 +86,10 @@ public class Author {
       return this.id;
   }
 }
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 SqliteMagic adds the following extension methods on classes with `@Table` annotation:
