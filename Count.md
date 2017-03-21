@@ -1,13 +1,14 @@
 For counting query result set rows there is a `count()` method on the query builder API. By defining this method, during compilation phase, `count(*)` will be set as the only selected column if needed. Executing methods produce `long` type result indicating how many rows a query would return.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -22,10 +23,13 @@ LEFT JOIN AUTHOR
  GROUP BY AUTHOR.FIRST_NAME,
           AUTHOR.LAST_NAME
    HAVING COUNT(*) > 42;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagc.Select.count;
 
@@ -40,9 +44,10 @@ long nrOfBooks = Select
     .having(count().greaterThan(4L))
     .count()
     .execute();
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
