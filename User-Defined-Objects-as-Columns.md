@@ -5,13 +5,15 @@ _Prerequisite for defining complex columns is that the parent and child objects 
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>POJO</th>
-    <th>Result in SQL</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+<tr>
+<th>POJO</th>
+<th>Result in SQL</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 public class Author {
   
   String firstName;
@@ -30,10 +32,12 @@ public class Book {
   
   ...
 }
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 CREATE TABLE IF NOT EXISTS author (
   _id        INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,9 +55,10 @@ CREATE TABLE IF NOT EXISTS book (
   author     INTEGER
 );
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 Internally, the referenced table id is saved in a parent table (as seen in example: `author INTEGER`). Note that there is no foreign key constraint - there is no real need for it and in that way, we can keep things simple (e.g. in migrations).
@@ -63,13 +68,14 @@ Internally, the referenced table id is saved in a parent table (as seen in examp
 By default, when a parent object is persisted (in the example above it's the Book object), its complex columns are also persisted. In that case, the whole operation is internally wrapped inside a transaction (source code can be viewed in the generated code).
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>Java</th>
-    <th>Result in Database</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+<tr>
+<th>Java</th>
+<th>Result in Database</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 Author author = new Author("Foo", "Bar");
 Book book = new Book("The Bar Life", author);
 
@@ -83,44 +89,45 @@ long id = book
 
 
 
-</code></pre>
-    </td>
-     <td>
-     Author:
-       <table style="width:100%; border-collapse: collapse;">
-        <tr>
-          <th>_id</th>
-          <th>first_name</th>
-          <th>last_name</th>
-        </tr>
-        <tr>
-          <td colspan="3" align="center" >...</td>
-        </tr>
-        <tr>
-          <td>73</td>
-          <td>Foo</td>
-          <td>Bar</td>
-        </tr>
-       </table>
-       <br>
-       Book:
-       <table style="width:100%; border-collapse: collapse;">
-        <tr>
-          <th>_id</th>
-          <th>title</th>
-          <th>author</th>
-        </tr>
-        <tr>
-          <td colspan="3" align="center" >...</td>
-        </tr>
-        <tr>
-          <td>42</td>
-          <td>The Bar Life</td>
-          <td>73</td>
-        </tr>
-       </table>
-     </td>
-  </tr>
+```
+
+</td>
+<td>
+Author:
+<table style="width:100%; border-collapse: collapse;">
+<tr>
+<th>_id</th>
+<th>first_name</th>
+<th>last_name</th>
+</tr>
+<tr>
+<td colspan="3" align="center" >...</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Foo</td>
+<td>Bar</td>
+</tr>
+</table>
+<br>
+Book:
+<table style="width:100%; border-collapse: collapse;">
+<tr>
+<th>_id</th>
+<th>title</th>
+<th>author</th>
+</tr>
+<tr>
+<td colspan="3" align="center" >...</td>
+</tr>
+<tr>
+<td>42</td>
+<td>The Bar Life</td>
+<td>73</td>
+</tr>
+</table>
+</td>
+</tr>
 </table>
 
 If the functionality mentioned above is not needed, annotate column with `@Column(handleRecursively = false)`. In that case, only the referenced table id is persisted.
@@ -152,13 +159,15 @@ If the `ON DELETE CASCADE` constraint is needed, annotate complex column with `@
 _The default value is false._
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>POJO</th>
-    <th>Result in SQL</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+<tr>
+<th>POJO</th>
+<th>Result in SQL</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 public class Book {
   
   String title;
@@ -168,10 +177,12 @@ public class Book {
   
   ...
 }
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 CREATE TABLE IF NOT EXISTS book (
   _id        INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -180,7 +191,8 @@ CREATE TABLE IF NOT EXISTS book (
 );
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
