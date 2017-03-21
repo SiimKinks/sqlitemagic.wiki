@@ -27,13 +27,14 @@ AuthorTable {
 The generated objects can then be used to build SQL in Java, as intuitively, as if using SQL directly:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -52,15 +53,18 @@ LEFT JOIN AUTHOR
  ORDER BY AUTHOR.LAST_NAME ASC
     LIMIT 2
    OFFSET 1;
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.OrderingTerm.by;
 import static com.siimkinks.sqlitemagic.Select.count;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
     .from(BOOK)
     .leftJoin(AUTHOR
             .on(AUTHOR.ID.is(BOOK.AUTHOR)))
@@ -74,9 +78,10 @@ List&lt;Book&gt; books = Select
     .offset(1)
     .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 _For a better readability import the generated static table fields statically._
