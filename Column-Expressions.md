@@ -46,13 +46,14 @@ Since SQLite views cannot have variables, all view query input parameters must b
 Just like tables, columns can be renamed using aliases.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -66,13 +67,16 @@ LEFT JOIN AUHTOR ON AUTHOR.ID = BOOK.AUTHOR
 GROUP BY AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME;
 
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
-CompiledSelect&lt;Book, SelectN&gt; compile = Select
+CompiledSelect<Book, SelectN> compile = Select
     .columns(
         concat(AUTHOR.FIRST_NAME, 
             val(" "),
@@ -82,9 +86,10 @@ CompiledSelect&lt;Book, SelectN&gt; compile = Select
     .leftJoin(AUTHOR.on(AUTHOR.ID.is(BOOK.AUTHOR)))
     .groupBy(AUTHOR.FIRST_NAME, AUTHOR.LAST_NAME)
     .compile();
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 _Query created above can be used to define a [SQL view](https://github.com/SiimKinks/sqlitemagic/wiki/Views), for example._
 
@@ -99,22 +104,26 @@ SQLite can do math. For numeric columns SqliteMagic adds support for arithmetic 
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 ((1 + 2) * (5 - 3) / 2) % 10
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 val(1).add(2).mul(val(5).sub(3)).div(2.0).mod(10.0)
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 In addition to the arithmetic expressions, SqliteMagic also supports the `Select.abs()` prefix numeric function, which gets the absolute value of a value.
@@ -133,13 +142,14 @@ val(1).add(2) .mul(val(5).sub(3)) .div(2.0) .mod(10.0);
 SQLite defines the concatenation operator to be an infix operator and it looks like this: `||`. SqliteMagic supports string concatenation both as a prefix and postfix operator:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -155,10 +165,13 @@ SELECT AUTHOR.FIRST_NAME ||
 
 
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">// Use the postfix operator to 
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+// Use the postfix operator to 
 // create a concatenation spaghetti
 List<String> authorNames = Select
     .column(AUTHOR.NAME
@@ -176,9 +189,11 @@ List<String> otherAuthorNames = Select
             val(" "),
             AUTHOR.NAME))
     .from(AUTHOR)
-    .execute();</code></pre>
-    </td>
-  </tr>
+    .execute();
+```
+
+</td>
+</tr>
 </table>
 
 ## String Functions
@@ -228,30 +243,34 @@ For more detailed information about aggregate functions see the SqliteMagic java
 Example of getting the average page count of all books:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 SELECT avg(BOOK.PAGES)
   FROM BOOK;
 
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 Double avg = Select
     .column(avg(BOOK.PAGES))
     .from(BOOK)
     .takeFirst()
     .execute();
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
