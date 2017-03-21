@@ -40,13 +40,14 @@ public final class Book {
 **Example queries**
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
    SELECT *
      FROM BOOK
@@ -62,12 +63,15 @@ LEFT JOIN AUTHOR
 LEFT JOIN COUNTRY
           AS LpXICB
           ON peIzzK.BIRTH_COUNTRY=LpXICB._ID;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
 
-CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+
+CompiledSelect<Book, SelectN> compiledSelect = Select
     .from(BOOK)
     .queryDeep()
     .compile();
@@ -82,19 +86,20 @@ CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
 
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+</td>
+</tr>
 </table>
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -108,14 +113,17 @@ LEFT JOIN AUTHOR
           ON BOOK.AUTHOR=AUTHOR._ID
 LEFT JOIN COUNTRY
           ON AUTHOR.BIRTH_COUNTRY=COUNTRY._ID;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.CountryTable.COUNTRY;
 
-CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
+CompiledSelect<Book, SelectN> compiledSelect = Select
     .columns(BOOK.TITLE,
              BOOK.AUTHOR,
              AUTHOR.all(),
@@ -124,19 +132,21 @@ CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
     .queryDeep()
     .compile();
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -155,17 +165,20 @@ LEFT JOIN AUTHOR
 LEFT JOIN COUNTRY
           AS 'c'
           ON a.BIRTH_COUNTRY=c._id;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.CountryTable.COUNTRY;
 
 AuthorTable a = AUTHOR.as("a");
 CountryTable c = COUNTRY.as("c");
 
-CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
+CompiledSelect<Book, SelectN> compiledSelect = Select
     .columns(BOOK.TITLE,
              BOOK.AUTHOR,
              a.all(),
@@ -177,9 +190,10 @@ CompiledSelect&lt;Book, SelectN&gt; compiledSelect = Select
     .compile();
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
