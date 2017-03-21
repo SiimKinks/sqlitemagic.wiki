@@ -12,33 +12,38 @@ SqliteMagic supports all SQLite `JOIN` operations:
 All of these JOIN methods can be called after the `from` method.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
 
 SELECT *
   FROM BOOK, AUTHOR
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
         .from(BOOK)
         .join(AUTHOR)
         .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### The `JOIN ON` Syntax
@@ -46,13 +51,14 @@ List&lt;Book&gt; books = Select
 For specifying the `JOIN .. ON` clause, just call `on` method directly on the annotation processor generated table object.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -60,21 +66,25 @@ For specifying the `JOIN .. ON` clause, just call `on` method directly on the an
      FROM BOOK
 LEFT JOIN AUTHOR
           ON AUTHOR.ID = BOOK.AUTHOR;
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
         .from(BOOK)
         .leftJoin(AUTHOR
             .on(AUTHOR.ID.is(BOOK.AUTHOR)))
         .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### The `JOIN USING` Syntax
@@ -82,33 +92,38 @@ List&lt;Book&gt; books = Select
 For `JOIN .. USING` clause, you supply a set of columns whose names are common to both tables to the left and right of a `JOIN` operation.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 -- Assuming that both tables contain AUTHOR_ID column
    SELECT *
      FROM BOOK
 LEFT JOIN AUTHOR USING (AUTHOR_ID);
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
         .from(BOOK)
         .leftJoin(AUTHOR
             .using(AUTHOR.AUTHOR_ID))
         .execute();
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
