@@ -1,13 +1,14 @@
 Each generated table instance can be given an alias. Aliased tables can then be used in SQL building as usual:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -22,16 +23,19 @@ LEFT JOIN AUHTOR AS 'a'
     WHERE a.LAST_NAME = 'Foo'
           AND b.TITLE LIKE '%Foo%'
  ORDER BY b.TITLE ASC;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
 BookTable b = BOOK.as("b");
 AuthorTable a = AUTHOR.as("a");
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
     .from(b)
     .leftJoin(a.on(a.ID.is(b.AUTHOR)))
     .where(a.LAST_NAME.is("Foo")
@@ -40,9 +44,9 @@ List&lt;Book&gt; books = Select
     .execute();
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+</td>
+</tr>
 </table>
 
 As seen in the example above, calling `as(String)` on the generated table instance returns an object of the same type as the table. This means that the resulting object can be used to dereference columns from the aliased table. This is quite powerful in terms of having your Java compiler check the syntax of your SQL statements. If you remove a column from a table, dereferencing that column from that table alias will cause compilation errors.
