@@ -14,13 +14,15 @@ SqliteMagic generates the following builder methods on `@Table` annotated classe
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>Synchronous</th>
-    <th>RxJava</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+<tr>
+<th>Synchronous</th>
+<th>RxJava</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 
 boolean success = author
@@ -31,10 +33,13 @@ boolean success = author
 success = Author
     .update(someAuthors)
     .execute();
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 
 Completable update = author
@@ -44,9 +49,11 @@ Completable update = author
 // Bulk operation
 Completable bulkUpdate = Author
     .update(someAuthors)
-    .observe();</code></pre>
-    </td>
-  </tr>
+    .observe();
+```
+
+</td>
+</tr>
 </table>
 
 **Update Statement Builder**
@@ -60,13 +67,14 @@ The builder API is typesafe and follows SQL very closely. `UPDATE` statement bui
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -74,10 +82,13 @@ UPDATE AUTHOR
    SET FIRST_NAME = 'Foo',
        LAST_NAME = 'Bar'
  WHERE ID = 42;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 
 int updatedRowCount = Update
         .table(AUTHOR)
@@ -86,21 +97,23 @@ int updatedRowCount = Update
         .where(AUTHOR.ID.is(42L))
         .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 SQLite also allows using scalar subselect in `UPDATE` statements:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -113,10 +126,13 @@ UPDATE AUTHOR
          WHERE USER.ID = AUTHOR.ID
        )
  WHERE ID = 42;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.UserTable.USER;
 
 int updatedRowCount = Update
@@ -130,9 +146,10 @@ int updatedRowCount = Update
         .where(AUTHOR.ID.is(42L))
         .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See next
