@@ -4,13 +4,14 @@ SqliteMagic ships with its own DSL (or	Domain Specific Language) that emulates S
 A more or less complete example of the "standard" SQL syntax is provided by a query like this:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -29,15 +30,18 @@ LEFT JOIN AUTHOR
     LIMIT 2
    OFFSET 1;
 
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.OrderingTerm.by;
 import static com.siimkinks.sqlitemagic.Select.count;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
   .from(BOOK)
   .leftJoin(AUTHOR
           .on(AUTHOR.ID.is(BOOK.AUTHOR)))
@@ -52,9 +56,10 @@ List&lt;Book&gt; books = Select
   .execute();
 
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 `SELECT` statement builder starts with any static method on `com.siimkinks.sqlitemagic.Select` object and must end with an "executive" method - either `execute()` for synchronous execution; `observe()` for starting point into the reactive world; or `compile()` method for later use.
