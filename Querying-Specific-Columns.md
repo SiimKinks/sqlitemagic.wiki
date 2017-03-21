@@ -29,13 +29,14 @@ public final class Book {
 ```
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -49,14 +50,17 @@ public final class Book {
 LEFT JOIN AUTHOR
           ON BOOK.AUTHOR=AUTHOR._ID;
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 
 // only book title and full Author object are filled
-List&lt;Book&gt;books = Select
+List<Book>books = Select
     .columns(BOOK.TITLE,
              BOOK.AUTHOR,
              AUTHOR.all())
@@ -64,19 +68,20 @@ List&lt;Book&gt;books = Select
     .queryDeep()
     .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ```java
 // throws SQLException since Author last name is not nullable,
 // but is not selected
 List<Book>books = Select
-        .columns(BOOK.TITLE, BOOK.AUTHOR, AUTHOR.FIRST_NAME)
-        .from(BOOK)
-        .queryDeep()
-        .execute();
+    .columns(BOOK.TITLE, BOOK.AUTHOR, AUTHOR.FIRST_NAME)
+    .from(BOOK)
+    .queryDeep()
+    .execute();
 ```
 
 **Single Column**
@@ -84,13 +89,14 @@ List<Book>books = Select
 By defining `column` clause only the defined column will be selected and parsed. The resulting object is of same type as the column defined in the table object.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -105,12 +111,15 @@ SELECT BOOK.PAGES
   FROM BOOK;
 
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
 
-List&lt;String&gt; bookTitles = Select
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+
+List<String> bookTitles = Select
     .column(BOOK.TITLE)
     .from(BOOK)
     .where(BOOK.TITLE.like("%Foo%")
@@ -124,9 +133,10 @@ Integer firstBookPages = Select
     .execute();
 
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
