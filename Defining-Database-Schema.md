@@ -4,60 +4,63 @@ SqliteMagic supports two types of objects to define database schema with - POJOs
 _Also, when using AutoValue there has to be one `long` or `Long` type returning method with `@Id` annotation which represents the primary key._
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>POJO</th>
-    <th>SQL</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
-public class Author {
-  
-  String firstName;
-  
-  String lastName;
-  
-  ...
-}</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+<tr>
+<th>POJO</th>
+<th>SQL</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
 
+```java
+@Table(persistAll = true)
+public class Author {
+  String firstName;
+  String lastName;
+
+  ...
+}
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 CREATE TABLE IF NOT EXISTS author (
   _id        INTEGER PRIMARY KEY AUTOINCREMENT,
   first_name TEXT,
   last_name  TEXT
 );
+```
 
-      </code></pre>
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>AutoValue</th>
-    <th>SQL</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+<tr>
+<th>AutoValue</th>
+<th>SQL</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 @AutoValue
 public abstract class Author {
-
   @Id
   public abstract long id();
-  
   public abstract String firstName();
-  
   public abstract String lastName();
   
   ...
-}</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+}
+```
 
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 CREATE TABLE IF NOT EXISTS author (
@@ -68,9 +71,9 @@ CREATE TABLE IF NOT EXISTS author (
 
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+</td>
+</tr>
 </table>
 
 _Note that there is no need to extend or implement any base classes or interfaces._
