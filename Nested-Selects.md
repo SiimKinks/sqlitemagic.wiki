@@ -3,13 +3,14 @@ A `SELECT` statement can appear almost anywhere a column can. Apart from many co
 Example: Scalar Subquery
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -21,13 +22,16 @@ LEFT JOIN AUHTOR ON AUTHOR.ID = BOOK.AUTHOR
           SELECT AUTHOR.ID
             FROM AUTHOR
            WHERE AUTHOR.LAST_NAME = 'Foo')
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
     .from(BOOK)
     .leftJoin(AUTHOR.on(AUTHOR.ID.is(BOOK.AUTHOR)))
     .where(BOOK.AUTHOR.is(Select
@@ -35,21 +39,23 @@ List&lt;Book&gt; books = Select
             .from(AUTHOR)
             .where(AUTHOR.LAST_NAME.is("Foo"))))
         .execute();
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 Example: Correlated subquery
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -63,10 +69,13 @@ Example: Correlated subquery
               AS books
      FROM AUTHOR
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.count;
 
@@ -78,9 +87,10 @@ CompiledSelect compiledSelect = Select
             .asColumn("books"))
     .from(AUTHOR)
     .compile();
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 _Query created above can be used to define a [SQL view](https://github.com/SiimKinks/sqlitemagic/wiki/Views), for example._
 
