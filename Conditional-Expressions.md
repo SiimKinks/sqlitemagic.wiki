@@ -1,24 +1,28 @@
 In SqliteMagic, conditional expressions are built from the column expressions, calling various methods on them:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE = 'Foo'
 BOOK.TITLE != 'Foo'
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.is("Foo")
 BOOK.TITLE.isNot("Foo")
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### Boolean Operators
@@ -26,28 +30,32 @@ BOOK.TITLE.isNot("Foo")
 Conditional expressions can be connected using the `and` and `or` binary operators, as well as their `not` counterparts, to form new conditional expressions.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE = 'Foo' OR BOOK.PAGES > 200
 
 ((BOOK.TITLE = 'Foo' OR BOOK.PAGES > 200)
     AND NOT AUTHOR.LAST_NAME = 'Foo')
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.is("Foo").or(BOOK.PAGES.greaterThan(200))
 
 BOOK.TITLE.is("Foo").or(BOOK.PAGES.greaterThan(200))
     .andNot(AUTHOR.LAST_NAME.is("Foo"))
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 The example above shows that in Java the number of parenthesis can quickly explode. Therefore, proper indentation may become crucial in making such code readable.
@@ -113,24 +121,28 @@ lessOrEqual(SelectNode<?, Select1>)    // <= (some scalar SELECT statement)
 In order to test a column expression for NULL, use the NULL predicate as such:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE IS NULL
 BOOK.TITLE IS NOT NULL
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.isNull()
 BOOK.TITLE.isNotNull()
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### `BETWEEN` Predicate
@@ -138,18 +150,22 @@ BOOK.TITLE.isNotNull()
 The `BETWEEN` predicate can be seen as syntactic sugar for a pair of comparison predicates. According to the SQL standard, the following two predicates are equivalent:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 [A] BETWEEN [B] AND [C]
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sq">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 [A] >= [B] AND [A] <= [C]
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 _Note the inclusiveness of range boundaries in the definition of the `BETWEEN` predicate._
@@ -157,24 +173,28 @@ _Note the inclusiveness of range boundaries in the definition of the `BETWEEN` p
 The `BETWEEN` predicate is supported in SqliteMagic as follows:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.PAGES     BETWEEN 100 AND 1000
 BOOK.PAGES NOT BETWEEN 200 AND 400
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.PAGES.between(100).and(1000);
 BOOK.PAGES.notBetween(200).and(400);
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### `LIKE` Predicate
@@ -187,24 +207,28 @@ BOOK.PAGES.notBetween(200).and(400);
 The `LIKE` predicate can be created from any column as such:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE     LIKE '%Foo%'
 BOOK.TITLE NOT LIKE '%Foo%'
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.like("%Foo%");
 BOOK.TITLE.notLike("%Foo%");
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### `GLOB` Predicate
@@ -212,24 +236,28 @@ BOOK.TITLE.notLike("%Foo%");
 The `GLOB` predicate is similar to `LIKE` except it uses case sensitive comparisons. It also uses the Unix file globbing syntax for its wildcards.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE     GLOB '*Foo*'
 BOOK.TITLE NOT GLOB '*Foo*'
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.glob("*Foo*");
 BOOK.TITLE.notGlob("*Foo*");
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 ### `IN` Predicate
@@ -248,24 +276,28 @@ notIn(SelectNode<?, Select1>) // Construct a NOT IN predicate from a subselect
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 BOOK.TITLE     IN ('FOO', 'BAR')
 BOOK.TITLE NOT IN ('FOO', 'BAR')
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
 BOOK.TITLE.in("Foo", "Bar");
 BOOK.TITLE.notIn("Foo", "Bar");
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
