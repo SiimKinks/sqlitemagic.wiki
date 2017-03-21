@@ -16,13 +16,15 @@ SqliteMagic generates the following builder methods on `@Table` annotated classe
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>Synchronous</th>
-    <th>RxJava</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+<tr>
+<th>Synchronous</th>
+<th>RxJava</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 
 int nrOfDeletedRows = author
@@ -37,26 +39,31 @@ nrOfDeletedRows = Author
 nrOfDeletedRows = Author
     .delete(someAuthors)
     .execute();
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 
-Single&lt;Integer&gt; delete = author
+Single<Integer> delete = author
     .delete()
     .observe();
 
 // Bulk operations
-Single&lt;Integer&gt; deleteTable = Author
+Single<Integer> deleteTable = Author
     .deleteTable()
     .observe();
 
-Single&lt;Integer&gt; bulkDelete = Author
+Single<Integer> bulkDelete = Author
     .delete(someAuthors)
-    .observe();</code></pre>
-    </td>
-  </tr>
+    .observe();
+```
+
+</td>
+</tr>
 </table>
 
 **Delete Statement Builder**
@@ -70,31 +77,36 @@ The builder API is typesafe and follows SQL very closely. `DELETE` statement bui
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
 DELETE FROM AUTHOR
  WHERE ID = 42;
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.sample.app.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.sample.app.AuthorTable.AUTHOR;
 
 int deletedRowCount = Delete
         .from(AUTHOR)
         .where(AUTHOR.ID.is(42L))
         .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See next
