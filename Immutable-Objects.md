@@ -2,13 +2,15 @@ SqliteMagic has built-in support for [AutoValue](https://github.com/google/auto/
 AutoValue objects are treated the same way as POJOs with the key difference where annotations must be added to methods instead of fields.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>AutoValue</th>
-    <th>Result in SQL</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">@Table(persistAll = true)
+<tr>
+<th>AutoValue</th>
+<th>Result in SQL</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+@Table(persistAll = true)
 @AutoValue
 public abstract class Author {
 
@@ -35,10 +37,12 @@ public abstract class Book {
   
   ...
 }
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="sql"><code class="language-sql">
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -64,9 +68,10 @@ CREATE TABLE IF NOT EXISTS book (
 );
 
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 _Every AutoValue object must have one `long` or `Long` type returning method with `@Id` annotation which represents the primary key ._
