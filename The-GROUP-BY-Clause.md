@@ -3,13 +3,14 @@ The `GROUP BY` clause can be used to create unique groups of data, to form aggre
 For instance, you can count all books per author:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -18,21 +19,25 @@ For instance, you can count all books per author:
     FROM BOOK
 GROUP BY AUTHOR_ID
 
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.count;
 
-CompiledSelect&lt;Book, Select.SelectN&gt; compiledSelect = Select
+CompiledSelect<Book, Select.SelectN> compiledSelect = Select
     .columns(BOOK.AUTHOR_ID, count())
     .from(BOOK)
     .groupBy(BOOK.AUTHOR_ID)
     .compile();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 _Query created above can be used to define a [SQL view](https://github.com/SiimKinks/sqlitemagic/wiki/Views), for example._
