@@ -1,32 +1,37 @@
 The `WHERE` clause is used to specify a condition while fetching the data from one table or multiple tables.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 SELECT *
   FROM BOOK
  WHERE BOOK.TITLE LIKE '%Foo%' 
        AND BOOK.PAGES > 200;
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
 
-List&lt;Book&gt; books = Select
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+
+List<Book> books = Select
         .from(BOOK)
         .where(BOOK.TITLE.like("%Foo%")
                 .and(BOOK.PAGES.greaterThan(200)))
         .execute();
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
