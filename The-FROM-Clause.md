@@ -1,29 +1,34 @@
 The SQL `FROM` clause allows for specifying which table to select data from. This also tells SqliteMagic what type of objects to parse and produce.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 SELECT * FROM AUTHOR
 SELECT * FROM AUTHOR AS 'a'
 
-      </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.AuthorTable.AUTHOR;
 
 Select.from(AUTHOR);
 Select.from(AUTHOR.as("a"))
 
-      </code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 See Next
