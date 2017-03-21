@@ -19,13 +19,15 @@ For saving SqliteMagic generates the following builder methods on `@Table` annot
 Example:
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>Synchronous</th>
-    <th>RxJava</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+<tr>
+<th>Synchronous</th>
+<th>RxJava</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 Book book = new Book(
         77, "Bar", author);
@@ -57,10 +59,13 @@ boolean success = Author
     .ignoreNullValues()
     .execute();
 
-</code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">Author author = new Author(
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+Author author = new Author(
         73, "Foo", "Bar");
 Book book = new Book(
         77, "Bar", author);
@@ -71,12 +76,12 @@ Book book = new Book(
 // operation is wrapped
 // in transaction when result
 // object gets subscribed
-Single&lt;Long&gt; insert = book
+Single<Long> insert = book
     .insert()
     .observe();
 
 // update or insert
-Single&lt;Long&gt; persist = author
+Single<Long> persist = author
     .persist()
     .observe();
     
@@ -91,9 +96,11 @@ persist = author
 Completable bulkPersist = Author
     .persist(someAuthors)
     .ignoreNullValues()
-    .observe();</code></pre>
-    </td>
-  </tr>
+    .observe();
+```
+
+</td>
+</tr>
 </table>
 
 See next
