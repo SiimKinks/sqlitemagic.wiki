@@ -1,13 +1,14 @@
 The `ORDER BY` clause is used to sort the data in ascending or descending order, based on one or more columns or expressions.
 
 <table style="width:100%; border-collapse: collapse;" >
-  <tr>
-    <th>SQL</th>
-    <th>SqliteMagic</th>
-  </tr>
-  <tr style="background: none">
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="SQL"><code class="language-sql">
+<tr>
+<th>SQL</th>
+<th>SqliteMagic</th>
+</tr>
+<tr style="background: none">
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```sql
 
 
 
@@ -21,26 +22,30 @@ ORDER BY BOOK.TITLE DESC;
     FROM BOOK
 ORDER BY lower(BOOK.TITLE) ASC,
          BOOK.SUB_TITLE DESC;
- </code></pre>
-    </td>
-    <td style="padding:0; margin:0; border:none; width:50%;">
-      <pre lang="java"><code class="language-java">import static com.siimkinks.sqlitemagic.BookTable.BOOK;
+```
+
+</td>
+<td style="padding:0; margin:0; border:none; width:50%;">
+
+```java
+import static com.siimkinks.sqlitemagic.BookTable.BOOK;
 import static com.siimkinks.sqlitemagic.Select.lower;
 
-List&lt;Book&gt; books = Select
+List<Book> books = Select
     .from(BOOK)
     .orderBy(BOOK.TITLE.desc())
     .execute();
 
-List&lt;Book&gt; otherBooks = Select
+List<Book> otherBooks = Select
     .from(BOOK)
     .orderBy(lower(BOOK.TITLE).asc(),
              BOOK.SUB_TITLE.desc())
     .execute();
 
-</code></pre>
-    </td>
-  </tr>
+```
+
+</td>
+</tr>
 </table>
 
 Any SqliteMagic column expression (or annotation processor generated column) can be transformed into an `OrderingTerm` by calling the `asc()` and `desc()` methods.
