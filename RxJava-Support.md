@@ -87,7 +87,7 @@ Subscription subscription = Select
     .subscribe(authors -> {
       notifications.getAndIncrement();
     });
-System.out.println("Notifications: " + queries.get()); // Prints 1
+System.out.println("Notifications: " + notifications.get()); // Prints 1
 
 new Author("George R. R.", "Martin").insert().execute();
 new Author("J. K.", "Rowling").insert().execute();
@@ -97,7 +97,7 @@ new Author("Stephen", "King").insert()
     .observe()
     .subscribe();
 
-System.out.println("Notifications: " + queries.get()); // Prints 4
+System.out.println("Notifications: " + notifications.get()); // Prints 4
 ```
 
 Unsubscribe from the returned `Subscription` to stop getting updates.
@@ -111,7 +111,7 @@ Subscription subscription = Select
     .subscribe(authors -> {
       notifications.getAndIncrement();
     });
-System.out.println("Notifications: " + queries.get()); // Prints 1
+System.out.println("Notifications: " + notifications.get()); // Prints 1
 
 new Author("George R. R.", "Martin").insert().execute();
 new Author("J. K.", "Rowling").insert().execute();
@@ -119,7 +119,7 @@ subscription.unsubscribe();
 
 new Author("Stephen", "King").insert().execute();
 
-System.out.println("Notifications: " + queries.get()); // Prints 3
+System.out.println("Notifications: " + notifications.get()); // Prints 3
 ```
 
 Use transactions to prevent large changes to the data from spamming your subscribers.
@@ -133,7 +133,7 @@ Subscription subscription = Select
     .subscribe(authors -> {
       notifications.getAndIncrement();
     });
-System.out.println("Notifications: " + queries.get()); // Prints 1
+System.out.println("Notifications: " + notifications.get()); // Prints 1
 
 try (Transaction transaction = SqliteMagic.newTransaction()) {
   new Author("George R. R.", "Martin").insert().execute();
@@ -142,7 +142,7 @@ try (Transaction transaction = SqliteMagic.newTransaction()) {
   transaction.markSuccessful();
 }
 
-System.out.println("Notifications: " + queries.get()); // Prints 2
+System.out.println("Notifications: " + notifications.get()); // Prints 2
 ```
 
 Since queries are just regular RxJava `Observable` objects, operators can also be used to control the frequency of notifications to subscribers.
