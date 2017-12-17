@@ -5,14 +5,13 @@ Example scenario:
 
 `java.util.Date` is a third party non-primitive data type. By using object transformer we can translate this type into supported `java.lang.Long` type, which then by the system is translated into SQLite `INTEGER` type in the database.
 
-In order to define a object transformer just annotate some class with `@Transformer` annotation and define 2 _static_ methods with annotations `@ObjectToDbValue`, which transforms transformable object into supported type and `@DbValueToObject`, which does the opposite. Method names can be anything.
+In order to define a object transformer just create 2 _static_ methods with annotations `@ObjectToDbValue`, which transforms transformable object into supported type and `@DbValueToObject`, which does the opposite. Method names can be anything.
 
 That's it - the annotation processor can take it from there.
 
 Example:
 
 ```java
-@Transformer
 public final class DateTransformer {
   @ObjectToDbValue
   public static Long objectToDbValue(Date javaObject) {
@@ -26,7 +25,7 @@ public final class DateTransformer {
 }
 ```
 
-Type converter can be either a separate class or inside some other class, have any other methods, etc. The main requirement is that the wrapping class must have `@Transformer` annotation and 2 _static_ methods with the appropriate annotations. Also, there can only be one transformer for each type and there can only be one pair of transform methods inside one class.
+Type converters can be in either inside the same class or separate classes, classes can have any other methods and even any other transformer methods etc. The main requirement is that there must be 2 _static_ methods with the appropriate annotations. Also, there can only be one transformer for each type.
 
 ### Predefined Object Transformers
 
