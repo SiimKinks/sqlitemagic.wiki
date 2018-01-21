@@ -7,9 +7,10 @@ By default all RxJava observed queries are notified in the `Schedulers.io()` sch
 This behavior can be changed during the library initialization:
 
 ```java
-SqliteMagic.setup(applicationContext)
+SqliteMagic.builder(applicationContext)
+    .sqliteFactory(new FrameworkSQLiteOpenHelperFactory())
     .scheduleRxQueriesOn(myDesiredScheduler)
-    .init();
+    .openDefaultConnection();
 ```
 
 Use `observe()` method on operation builders and queries to enter the reactive world.
