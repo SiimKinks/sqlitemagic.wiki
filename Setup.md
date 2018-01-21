@@ -30,7 +30,9 @@ Gradle plugin hooks SqliteMagic bytecode transformer into the project build syst
 ### Initialize Library:
 
 ```java
-SqliteMagic.init(applicationContext);
+SqliteMagic.builder(applicationContext)
+  .sqliteFactory(new FrameworkSQLiteOpenHelperFactory())
+  .openDefaultConnection();
 ```
 Any place with a reference to Application context is ok to use for initialization, but it must happen before a database is accessed. During initialization default db connection is opened, db schema is created and migration scripts are executed - no other hidden runtime performance costs.
 
@@ -89,18 +91,29 @@ android {
 }
 ```
 
+#### Annotation
+
+Database name and version can also be configured by defining `@Database` annotation on any class or interface.
+
+```java
+@Database(
+    name = "sample.db",
+    version = 2)
+public interface DatabaseConfiguration {}
+```
+
 #### During Initialization
 
 Database name can also be configured during initialization, but this method is more meant to be used for opening [multiple database connections](https://github.com/SiimKinks/sqlitemagic/wiki/Multiple-Database-Connections).
 
 ```java
-SqliteMagic.setup(applicationContext)
-    .withName("sample.db")
-    .init();
+SqliteMagic.builder(applicationContext)
+    .name("sample.db")
+    .openDefaultConnection();
 ```
 
 _Database name is determined in the following order:
-during initialization > build.gradle > default value._
+during initialization > annotation > build.gradle > default value._
 
 ### Setup Logging
 
@@ -124,12 +137,20 @@ SqliteMagic provides the following configuration options for Gradle plugin. If y
 
 ```groovy
 sqlitemagic {
+  configureAutomatically = true
+  generateMagicMethods = true
+  useKotlin = true
+  publicKotlinExtensionFunctions = false
   generateLogging = true
   autoValueAnnotation = "com.google.auto.value.AutoValue"
   debugBytecodeProcessor = false
 }
 ```
 
+* `configureAutomatically` Setting this to false will not add Sqlitemagic dependencies automatically to the project, which means all dependencies must be configured manually. _The default is true._
+* `generateMagicMethods` Setting this to false will not generate any "magic" extension methods. _The default is true._
+* `useKotlin` Setting this to false tells Sqlitemagic not to add kotlin related Sqlitemagic dependencies to the project even if kotlin is configured for the project. _The default is true._
+* `publicKotlinExtensionFunctions` Setting this to true generates kotlin extension functions for table with `public` visibility modifiers. When setting this to false the extension functions will have `internal` visibility modifiers. _The default is false._
 * `generateLogging` Setting this to false tells the annotation processor not to generate any logging statements. _The default is true._
 * `autoValueAnnotation` Set AutoValue library annotation fully qualified name. Change this configuration _only_ when using any AutoValue library fork that does not share the fully qualified name with the original one. _The default is com.google.auto.value.AutoValue._
 * `debugBytecodeProcessor` Setting this to true will make the bytecode processor log more information to console. _The default is false._
@@ -213,7 +234,26 @@ public final class MyApplication extends Application {
   @Override
   public void onCreate() {
     super.onCreate();
-    SqliteMagic.init(this);
+    SqliteMagic.builder(this)
+        .sqliteFactory(new FrameworkSQLiteOpenHelperFactory())
+        .openDefaultConnection();
   }
 }
+```
+
+### When database models are located across many modules
+
+When database models are located across many modules there is a bit of extra configuration to be done:
+* Each submodule must have exactly one class/interface with the `@SubmoduleDatabase` annotation.
+
+```java
+@SubmoduleDatabase("submodule")
+public interface SubmoduleDatabaseConfig {}
+```
+
+* The main "data" module must have exactly one class/interface with the `@Database` annotation which references the submodules annotated classes/interfaces.
+
+```java
+@Database(submodules = { SubmoduleDatabaseConfig.class })
+public interface DatabaseConfig {}
 ```
