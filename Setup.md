@@ -48,52 +48,9 @@ Additional Setup Options
 
 With default configuration database is named `database.db`, has version number `1` and logging is disabled.
 
-#### Gradle Buildscript
-
-Database name and version can be changed in the module level `build.gradle` file using `buildConfigField`:
-
-```groovy
-android {
-  defaultConfig {
-  ...
-    buildConfigField "int", "DB_VERSION", "1"
-    // Optional (defaults to "database.db")
-    buildConfigField "String", "DB_NAME", '"sample.db"'
-  }
-}
-```
-
-Database version must be of type `int` and named `DB_VERSION`.
-_Its important to note here that when database number is increased a corresponding migration script must be provided. See [Migrations](https://github.com/SiimKinks/sqlitemagic/wiki/Migrations) for more details._
-
-Database name must of type `String` and named `DB_NAME`.
-_If database name is `null` then in-memory database is used._
-
-**Note**: using this method one can define different database name and version for different build variants and flavors:
-
-```groovy
-android {
-  defaultConfig {
-  ...
-    buildConfigField "int", "DB_VERSION", "1"
-    buildConfigField "String", "DB_NAME", '"default.db"'
-  }
-  buildTypes {
-    release {
-      buildConfigField "String", "DB_NAME", '"release.db"'
-      ...
-    }
-    debug {
-      buildConfigField "int", "DB_VERSION", "42"
-      buildConfigField "String", "DB_NAME", '"debug.db"'
-    }
-  }
-}
-```
-
 #### Annotation
 
-Database name and version can also be configured by defining `@Database` annotation on any class or interface.
+Database name and version can be configured by defining `@Database` annotation on any class or interface.
 
 ```java
 @Database(
@@ -113,7 +70,7 @@ SqliteMagic.builder(applicationContext)
 ```
 
 _Database name is determined in the following order:
-during initialization > annotation > build.gradle > default value._
+during initialization > annotation > default value._
 
 ### Setup Logging
 
@@ -189,17 +146,9 @@ buildscript {
 
 apply plugin: 'com.android.library'
 apply plugin: 'com.siimkinks.sqlitemagic'
-
-android {
-  defaultConfig {
-  ...
-    buildConfigField "int", "DB_VERSION", "1"
-    buildConfigField "String", "DB_NAME", '"sample.db"'
-  }
-}
 ```
 
-_This configuration places all the annotation processor generated code in the `business` module and configures database name and version._
+_This configuration places all the annotation processor generated code in the `business` module._
 
 Next, we want to access the database in the `data` module. In order to do that configure it as follows:
 
